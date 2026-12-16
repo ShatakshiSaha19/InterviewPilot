@@ -1,1 +1,28 @@
 @import "tailwindcss";
+
+/* dark mode is switched by a "dark" class on <html> (see ThemeToggle.jsx) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html.dark {
+    color-scheme: dark; /* native inputs, selects and scrollbars turn dark too */
+  }
+  .dark body {
+    background-color: var(--color-slate-950);
+    color: var(--color-slate-100);
+  }
+}
+
+/* progress rings get their colours from inline styles, so override them in dark mode */
+.dark .CircularProgressbar-trail {
+  stroke: var(--color-slate-700) !important;
+}
+.dark .CircularProgressbar-text {
+  fill: var(--color-indigo-200) !important;
+}
+
+/* the report's area chart uses a light fill; make it a soft indigo on dark backgrounds */
+.dark .recharts-area-area {
+  fill: var(--color-indigo-500);
+  fill-opacity: 0.25;
+}

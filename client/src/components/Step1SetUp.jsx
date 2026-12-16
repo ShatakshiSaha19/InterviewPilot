@@ -94,20 +94,20 @@ setLoading(false);
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className='min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 px-4'>
-      <div className='w-full max-w-6xl bg-white rounded-3xl shadow-2xl grid md:grid-cols-2 overflow-hidden'>
+      className='min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 dark:from-slate-950 to-slate-200 dark:to-slate-900 px-4'>
+      <div className='w-full max-w-6xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl grid md:grid-cols-2 overflow-hidden'>
 
         <motion.div
           initial={{ x: -80, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.7 }}
-          className='relative bg-gradient-to-br from-indigo-50 to-indigo-100 p-12 flex flex-col justify-center'>
+          className='relative bg-gradient-to-br from-indigo-50 dark:from-slate-950 to-indigo-100 dark:to-slate-900 p-12 flex flex-col justify-center'>
 
-          <h2 className="text-4xl font-bold text-slate-800 mb-6">
+          <h2 className="text-4xl font-bold text-slate-800 dark:text-slate-100 mb-6">
             Start Your AI Interview
           </h2>
 
-          <p className="text-slate-600 mb-10">
+          <p className="text-slate-600 dark:text-slate-300 mb-10">
             Practice real interview scenarios powered by AI.
             Improve communication, technical skills, and confidence.
           </p>
@@ -116,15 +116,15 @@ setLoading(false);
             {
               [
                 {
-                  icon: <FaUserTie className="text-indigo-600 text-xl" />,
+                  icon: <FaUserTie className="text-indigo-600 dark:text-indigo-400 text-xl" />,
                   text: "Choose Role & Experience",
                 },
                 {
-                  icon: <FaMicrophoneAlt className="text-indigo-600 text-xl" />,
+                  icon: <FaMicrophoneAlt className="text-indigo-600 dark:text-indigo-400 text-xl" />,
                   text: "Smart Voice Interview",
                 },
                 {
-                  icon: <FaChartLine className="text-indigo-600 text-xl" />,
+                  icon: <FaChartLine className="text-indigo-600 dark:text-indigo-400 text-xl" />,
                   text: "Performance Analytics",
                 },
               ].map((item, index) => (
@@ -133,9 +133,9 @@ setLoading(false);
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.3 + index * 0.15 }}
                   whileHover={{ scale: 1.03 }}
-                  className='flex items-center space-x-4 bg-white p-4 rounded-xl shadow-sm cursor-pointer'>
+                  className='flex items-center space-x-4 bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm cursor-pointer'>
                   {item.icon}
-                  <span className='text-slate-700 font-medium'>{item.text}
+                  <span className='text-slate-700 dark:text-slate-200 font-medium'>{item.text}
                   </span>
                 </motion.div>
               ))
@@ -147,9 +147,9 @@ setLoading(false);
           initial={{ x: 80, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.7 }}
-          className="p-12 bg-white">
+          className="p-12 bg-white dark:bg-slate-900">
 
-          <h2 className='text-3xl font-bold text-slate-800 mb-8'>
+          <h2 className='text-3xl font-bold text-slate-800 dark:text-slate-100 mb-8'>
             Interview SetUp
           </h2>
 
@@ -157,24 +157,24 @@ setLoading(false);
           <div className='space-y-6'>
 
             <div className='relative'>
-              <FaUserTie className='absolute top-4 left-4 text-slate-400' />
+              <FaUserTie className='absolute top-4 left-4 text-slate-400 dark:text-slate-500' />
 
               <input type='text' placeholder='Enter role'
-                className='w-full pl-12 pr-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition'
+                className='w-full pl-12 pr-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition'
                 onChange={(e) => setRole(e.target.value)} value={role} />
             </div>
             <div className='relative'>
-              <FaBriefcase className='absolute top-4 left-4 text-slate-400' />
+              <FaBriefcase className='absolute top-4 left-4 text-slate-400 dark:text-slate-500' />
 
               <input type='text' placeholder='Experience (e.g. 2 years)'
-                className='w-full pl-12 pr-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition'
+                className='w-full pl-12 pr-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition'
                 onChange={(e) => setExperience(e.target.value)} value={experience} />
 
 
             </div>
             <select value={mode}
               onChange={(e) => setMode(e.target.value)}
-              className='w-full py-3 px-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition'>
+              className='w-full py-3 px-4 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition'>
 
               <option value="Technical">Technical Interview</option>
               <option value="HR">HR Interview</option>
@@ -184,16 +184,16 @@ setLoading(false);
               <motion.div
                 whileHover={{ scale: 1.02 }}
                 onClick={() => document.getElementById("resumeUpload").click()}
-                className='border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-500 hover:bg-indigo-50 transition'>
+                className='border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition'>
 
-                <FaFileUpload className='text-4xl mx-auto text-indigo-600 mb-3' />
+                <FaFileUpload className='text-4xl mx-auto text-indigo-600 dark:text-indigo-400 mb-3' />
 
                 <input type="file"
                   accept="application/pdf"
                   id="resumeUpload"
                   className='hidden'
                   onChange={(e) => setResumeFile(e.target.files[0])} />
-                <p className='text-slate-600 font-medium'>
+                <p className='text-slate-600 dark:text-slate-300 font-medium'>
                   {resumeFile ? resumeFile.name : "Click to upload resume (Optional)"}
                 </p>
 
@@ -201,7 +201,7 @@ setLoading(false);
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     onClick={(e) => { e.stopPropagation(); handleUploadResume() }}
-                    className='mt-4 bg-slate-900 text-white px-5 py-2 rounded-lg hover:bg-slate-800 transition'>
+                    className='mt-4 bg-slate-900 dark:bg-slate-700 text-white px-5 py-2 rounded-lg hover:bg-slate-800 dark:hover:bg-slate-600 transition'>
                     {analyzing ? "Analyzing..." : "Analyze Resume"}
 
 
@@ -217,28 +217,28 @@ setLoading(false);
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className='bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4'>
-                <h3 className='text-lg font-semibold text-slate-800'>
+                className='bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 space-y-4'>
+                <h3 className='text-lg font-semibold text-slate-800 dark:text-slate-100'>
                   Resume Analysis Result</h3>
 
                 {projects.length > 0 && (
                   <div>
-                    <p className='font-medium text-slate-700 mb-1'>
+                    <p className='font-medium text-slate-700 dark:text-slate-200 mb-1'>
                       Projects:</p>
 
-                    <ul className='list-disc list-inside text-slate-600 space-y-1'>
+                    <ul className='list-disc list-inside text-slate-600 dark:text-slate-300 space-y-1'>
                       {projects.map((p, i) => (<li key={i}>{p}</li>))}
                     </ul>
                   </div>
                 )}
                 {skills.length > 0 && (
                   <div>
-                    <p className='font-medium text-slate-700 mb-1'>
+                    <p className='font-medium text-slate-700 dark:text-slate-200 mb-1'>
                       Skills:</p>
 
                     <div className='flex flex-wrap gap-2'>
                       {skills.map((s, i) => (
-                        <span key={i} className='bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm'>{s}</span>
+                        <span key={i} className='bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full text-sm'>{s}</span>
                       ))}
                     </div>
                   </div>

@@ -105,18 +105,18 @@ dispatch(setUserData(verifypay.data.user))
 }
 
 return (
-  <div className='min-h-screen bg-gradient-to-br from-slate-50 to-violet-50 py-16 px-6'>
+  <div className='min-h-screen bg-gradient-to-br from-slate-50 dark:from-slate-950 to-violet-50 dark:to-slate-900 py-16 px-6'>
 
     <div className='max-w-6xl mx-auto mb-14 flex items-start gap-4'>
 
-      <button onClick={() => navigate("/")} className='mt-2 p-3 rounded-full bg-white shadow hover:shadow-md transition'>
-        <FaArrowLeft className='text-slate-600' />
+      <button onClick={() => navigate("/")} className='mt-2 p-3 rounded-full bg-white dark:bg-slate-900 shadow hover:shadow-md transition'>
+        <FaArrowLeft className='text-slate-600 dark:text-slate-300' />
       </button>
       <div className="text-center w-full">
-        <h1 className="text-4xl font-bold text-slate-800">
+        <h1 className="text-4xl font-bold text-slate-800 dark:text-slate-100">
           Choose Your Plan
         </h1>
-        <p className="text-slate-500 mt-3 text-lg">
+        <p className="text-slate-500 dark:text-slate-400 mt-3 text-lg">
           Flexible pricing to match your interview preparation goals.
         </p>
       </div>
@@ -133,8 +133,8 @@ return (
 
             className={`relative rounded-3xl p-8 transition-all duration-300 border
   ${isSelected
-                ? "border-violet-600 shadow-2xl bg-white"
-                : "border-slate-200 bg-white shadow-md"
+                ? "border-violet-600 shadow-2xl bg-white dark:bg-slate-900"
+                : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-md"
               }
   ${plan.default ? "cursor-default" : "cursor-pointer"}
 `}
@@ -148,28 +148,28 @@ return (
 
             {/* Default Tag */}
             {plan.default && (
-              <div className="absolute top-6 right-6 bg-slate-200 text-slate-700 text-xs px-3 py-1 rounded-full">
+              <div className="absolute top-6 right-6 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs px-3 py-1 rounded-full">
                 Default
               </div>
             )}
 
             {/* Plan Name */}
-            <h3 className="text-xl font-semibold text-slate-800">
+            <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-100">
               {plan.name}
             </h3>
 
             {/* Price */}
             <div className="mt-4">
-              <span className="text-3xl font-bold text-violet-600">
+              <span className="text-3xl font-bold text-violet-600 dark:text-violet-400">
                 {plan.price}
               </span>
-              <p className="text-slate-500 mt-1">
+              <p className="text-slate-500 dark:text-slate-400 mt-1">
                 {plan.credits} Credits
               </p>
             </div>
 
             {/* Description */}
-            <p className="text-slate-500 mt-4 text-sm leading-relaxed">
+            <p className="text-slate-500 dark:text-slate-400 mt-4 text-sm leading-relaxed">
               {plan.description}
             </p>
 
@@ -178,7 +178,7 @@ return (
               {plan.features.map((feature, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <FaCheckCircle className="text-violet-500 text-sm" />
-                  <span className="text-slate-700 text-sm">
+                  <span className="text-slate-700 dark:text-slate-200 text-sm">
                     {feature}
                   </span>
                 </div>
@@ -198,7 +198,7 @@ return (
                 }}
                 className={`w-full mt-8 py-3 rounded-xl font-semibold transition ${isSelected
                   ? "bg-violet-600 text-white hover:opacity-90"
-                  : "bg-slate-100 text-slate-700 hover:bg-violet-50"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-violet-50 dark:hover:bg-violet-500/10"
                   }`}>
 
                 {loadingPlan === plan.id

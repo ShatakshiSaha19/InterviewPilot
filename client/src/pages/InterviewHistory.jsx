@@ -27,19 +27,19 @@ function InterviewHistory() {
 
   }, [])
   return (
-    <div className='min-h-screen bg-linear-to-br from-slate-50 to-violet-50 py-10' >
+    <div className='min-h-screen bg-linear-to-br from-slate-50 dark:from-slate-950 to-violet-50 dark:to-slate-900 py-10' >
       <div className='w-[90vw] lg:w-[70vw] max-w-[90%] mx-auto'>
 
         <div className='mb-10 w-full flex items-start gap-4 flex-wrap'>
           <button
             onClick={() => navigate("/")}
-            className='mt-1 p-3 rounded-full bg-white shadow hover:shadow-md transition'><FaArrowLeft className='text-slate-600' /></button>
+            className='mt-1 p-3 rounded-full bg-white dark:bg-slate-900 shadow hover:shadow-md transition'><FaArrowLeft className='text-slate-600 dark:text-slate-300' /></button>
 
           <div>
-            <h1 className='text-3xl font-bold flex-nowrap text-slate-800'>
+            <h1 className='text-3xl font-bold flex-nowrap text-slate-800 dark:text-slate-100'>
               Interview History
             </h1>
-            <p className='text-slate-500 mt-2'>
+            <p className='text-slate-500 dark:text-slate-400 mt-2'>
               Track your past interviews and performance reports
             </p>
 
@@ -49,8 +49,8 @@ function InterviewHistory() {
         {interviews.length > 0 && <ProgressSummary interviews={interviews} />}
 
         {interviews.length === 0 ?
-          <div className='bg-white p-10 rounded-2xl shadow text-center'>
-            <p className='text-slate-500'>
+          <div className='bg-white dark:bg-slate-900 p-10 rounded-2xl shadow text-center'>
+            <p className='text-slate-500 dark:text-slate-400'>
               No interviews found. Start your first interview.
             </p>
           </div>
@@ -59,18 +59,18 @@ function InterviewHistory() {
             {interviews.map((item, index) => (
               <div key={index}
               onClick={()=>navigate(`/report/${item._id}`)}
-              className='bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer border border-slate-100'>
+              className='bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer border border-slate-100 dark:border-slate-800'>
                 <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-800">
+                    <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100">
                       {item.role}
                     </h3>
 
-                    <p className="text-slate-500 text-sm mt-1">
+                    <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
                       {item.experience} • {item.mode}
                     </p>
 
-                    <p className="text-xs text-slate-400 mt-2">
+                    <p className="text-xs text-slate-400 dark:text-slate-500 mt-2">
                       {new Date(item.createdAt).toLocaleDateString()}
                     </p>
                   </div>
@@ -78,10 +78,10 @@ function InterviewHistory() {
                   <div className='flex items-center gap-6'>
                     {/* SCORE */}
                     <div className="text-right">
-                      <p className="text-xl font-bold text-violet-600">
+                      <p className="text-xl font-bold text-violet-600 dark:text-violet-400">
                         {Number((item.finalScore || 0).toFixed(1))}/10
                       </p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-slate-400 dark:text-slate-500">
                         Overall Score
                       </p>
                     </div>
@@ -89,8 +89,8 @@ function InterviewHistory() {
                     {/* STATUS BADGE */}
                     <span
                       className={`px-4 py-1 rounded-full text-xs font-medium ${item.status === "completed"
-                          ? "bg-violet-100 text-violet-700"
-                          : "bg-yellow-100 text-yellow-700"
+                          ? "bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300"
+                          : "bg-yellow-100 dark:bg-yellow-500/20 text-yellow-700 dark:text-yellow-300"
                         }`}
                     >
                       {item.status}

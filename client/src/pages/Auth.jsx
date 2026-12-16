@@ -28,7 +28,7 @@ function Auth({ isModel = false }) {
   return (
     <div className={`
   w-full
-  ${isModel ? "py-4" : "min-h-screen bg-[#f1f3fb] flex items-center justify-center px-6 py-20"}
+  ${isModel ? "py-4" : "min-h-screen bg-[#f1f3fb] dark:bg-slate-950 flex items-center justify-center px-6 py-20"}
 `}>
       <motion.div
         initial={{ opacity: 0, y: -40 }}
@@ -37,7 +37,7 @@ function Auth({ isModel = false }) {
         className={`
   w-full
   ${isModel ? "max-w-md p-8 rounded-3xl" : "max-w-lg p-12 rounded-[32px]"}
-  bg-white shadow-2xl border border-slate-200
+  bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-700
 `}>
 
         <div className='flex items-center justify-center gap-3 mb-6'>
@@ -49,12 +49,12 @@ function Auth({ isModel = false }) {
         </div>
         <h1 className='text-2xl md:text-3xl font-semibold text-center leading-snug mb-4'>
           Continue with{" "}
-          <span className='bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full inline-flex items-center gap-2'>
+          <span className='bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 px-3 py-1 rounded-full inline-flex items-center gap-2'>
             <IoSparkles size={16} />
             AI Smart Interview
           </span>
         </h1>
-        <p className='text-slate-500 text-center text-sm md:text-base leading-relaxed mb-8'>
+        <p className='text-slate-500 dark:text-slate-400 text-center text-sm md:text-base leading-relaxed mb-8'>
           Sign in to start AI-powered mock interviews,
           track your progress, and unlock detailed performance insights.
         </p>

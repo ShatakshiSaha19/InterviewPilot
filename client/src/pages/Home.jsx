@@ -81,13 +81,13 @@ function Home() {
   ]
 
   return (
-    <div className='min-h-screen bg-[#f1f3fb] flex flex-col'>
+    <div className='min-h-screen bg-[#f1f3fb] dark:bg-slate-950 flex flex-col'>
       <Navbar />
       <div className='flex-1 px-6 py-20'>
         <div className='max-w-6xl mx-auto'>
           <div className='flex justify-center mb-6'>
-            <div className='bg-slate-100 text-slate-600 text-sm px-4 py-2 rounded-full flex items-center gap-2'>
-              <HiSparkles size={16} className='bg-indigo-50 text-indigo-600' />
+            <div className='bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm px-4 py-2 rounded-full flex items-center gap-2'>
+              <HiSparkles size={16} className='bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' />
               Your Personal AI Interview Coach
             </div>
           </div>
@@ -99,7 +99,7 @@ function Home() {
               className='text-4xl md:text-6xl font-semibold leading-tight max-w-4xl mx-auto'>
               Ace Your Next Interview with{" "}
               <span className='relative inline-block'>
-                <span className='bg-indigo-100 text-indigo-600 px-5 py-1 rounded-full'>
+                <span className='bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 px-5 py-1 rounded-full'>
                   AI Practice
                 </span>
               </span>
@@ -109,7 +109,7 @@ function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8 }}
-              className='text-slate-500 mt-6 max-w-2xl mx-auto text-lg'>
+              className='text-slate-500 dark:text-slate-400 mt-6 max-w-2xl mx-auto text-lg'>
               Mock interviews tailored to your role and resume, with
               questions that get tougher as you go and instant
               feedback on every answer.
@@ -126,8 +126,8 @@ function Home() {
                 onClick={() => goTo('/history')}
                 whileHover={{ opacity: 0.9, scale: 1.03 }}
                 whileTap={{ opacity: 1, scale: 0.98 }}
-                className='border border-slate-300 px-10 py-3 rounded-full
-hover:bg-slate-100 transition'>
+                className='border border-slate-300 dark:border-slate-600 px-10 py-3 rounded-full
+hover:bg-slate-100 dark:hover:bg-slate-800 transition'>
                 My Interviews
               </motion.button>
             </div>
@@ -140,8 +140,8 @@ hover:bg-slate-100 transition'>
               className='flex flex-wrap justify-center gap-3 mt-10'>
               {highlights.map((item) => (
                 <div key={item.text}
-                  className='flex items-center gap-2 bg-white border border-indigo-100 text-slate-600 text-sm px-4 py-2 rounded-full shadow-sm'>
-                  <span className='text-indigo-600'>{item.icon}</span>
+                  className='flex items-center gap-2 bg-white dark:bg-slate-900 border border-indigo-100 dark:border-indigo-900 text-slate-600 dark:text-slate-300 text-sm px-4 py-2 rounded-full shadow-sm'>
+                  <span className='text-indigo-600 dark:text-indigo-400'>{item.icon}</span>
                   {item.text}
                 </div>
               ))}
@@ -176,7 +176,7 @@ hover:bg-slate-100 transition'>
                   transition={{ duration: 0.6 + index * 0.2 }}
                   whileHover={{ rotate: 0, scale: 1.06 }}
                   className={`
-    relative bg-white rounded-3xl border-2 border-indigo-100
+    relative bg-white dark:bg-slate-900 rounded-3xl border-2 border-indigo-100 dark:border-indigo-900
     hover:border-indigo-500 p-10 w-80 max-w-[90%] shadow-md
     hover:shadow-2xl
     transition-all duration-300
@@ -184,12 +184,12 @@ hover:bg-slate-100 transition'>
     ${index === 1 ? "rotate-[3deg] md:-mt-6 shadow-xl" : ""}
     ${index === 2 ? "rotate-[-3deg]" : ""}
   `}>
-                  <div className='absolute -top-8 left-1/2 -translate-x-1/2 bg-white border-2 border-indigo-500 text-indigo-600 w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg'>
+                  <div className='absolute -top-8 left-1/2 -translate-x-1/2 bg-white dark:bg-slate-900 border-2 border-indigo-500 text-indigo-600 dark:text-indigo-400 w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg'>
                     {item.icon}</div>
                   <div className='pt-10 text-center'>
-                    <div className="text-xs text-indigo-600 font-semibold mb-2 tracking-wider">{item.step}</div>
+                    <div className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold mb-2 tracking-wider">{item.step}</div>
                     <h3 className="font-semibold mb-3 text-lg">{item.title}</h3>
-                    <p className="text-sm text-slate-500 leading-relaxed">{item.desc}</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{item.desc}</p>
 
                   </div>
 
@@ -208,7 +208,7 @@ hover:bg-slate-100 transition'>
               className='text-4xl font-semibold text-center mb-16'
             >
               Everything You Need to{" "}
-              <span className="text-indigo-600">Prepare</span>
+              <span className="text-indigo-600 dark:text-indigo-400">Prepare</span>
             </motion.h2>
             <div className='grid md:grid-cols-2 gap-10'>
               {
@@ -243,7 +243,7 @@ hover:bg-slate-100 transition'>
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     whileHover={{ scale: 1.02 }}
-                    className=' bg-white border border-slate-200 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all'>
+                    className=' bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all'>
                     <div className='flex flex-col md:flex-row items-center gap-8'>
                       <div className='w-full md:w-1/2 flex justify-center'>
                         <img src={item.image} alt={item.title}
@@ -251,13 +251,13 @@ hover:bg-slate-100 transition'>
                       </div>
 
                       <div className='w-full md:w-1/2'>
-                        <div className='bg-indigo-50  text-indigo-600 w-12 h-12
+                        <div className='bg-indigo-50 dark:bg-indigo-500/10  text-indigo-600 dark:text-indigo-400 w-12 h-12
   rounded-xl flex items-center justify-center mb-6'>
                           {item.icon}
                         </div>
                         <h3 className='font-semibold mb-3 text-xl'>{item.title}
                         </h3>
-                        <p className='text-slate-500 text-sm leading-relaxed'>
+                        <p className='text-slate-500 dark:text-slate-400 text-sm leading-relaxed'>
                           {item.desc}</p>
                       </div>
 
@@ -277,7 +277,7 @@ hover:bg-slate-100 transition'>
               className='text-4xl font-semibold text-center mb-16'
             >
               Practice{" "}
-              <span className="text-indigo-600">Your Way</span>
+              <span className="text-indigo-600 dark:text-indigo-400">Your Way</span>
             </motion.h2>
             <div className='grid md:grid-cols-2 gap-10'>
               {
@@ -308,7 +308,7 @@ hover:bg-slate-100 transition'>
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     whileHover={{ y: -6 }}
-                    className=' bg-white border border-slate-200 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all'>
+                    className=' bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all'>
 
                     <div className='flex items-center justify-between gap-6'>
                       <div className="w-1/2">
@@ -316,7 +316,7 @@ hover:bg-slate-100 transition'>
                           {mode.title}
                         </h3>
 
-                        <p className="text-slate-500 text-sm leading-relaxed">
+                        <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
                           {mode.desc}
                         </p>
                       </div>
@@ -348,7 +348,7 @@ hover:bg-slate-100 transition'>
               className='text-4xl font-semibold text-center mb-16'
             >
               Frequently Asked{" "}
-              <span className="text-indigo-600">Questions</span>
+              <span className="text-indigo-600 dark:text-indigo-400">Questions</span>
             </motion.h2>
             <div className='max-w-3xl mx-auto space-y-4'>
               {faqs.map((item, index) => {
@@ -358,15 +358,15 @@ hover:bg-slate-100 transition'>
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
-                    className='bg-white border border-slate-200 rounded-2xl shadow-sm'>
+                    className='bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm'>
                     <button
                       onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className='w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-medium text-slate-800'>
+                      className='w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-medium text-slate-800 dark:text-slate-100'>
                       {item.q}
                       <motion.span
                         animate={{ rotate: isOpen ? 180 : 0 }}
                         transition={{ duration: 0.2 }}
-                        className='text-indigo-600 shrink-0'>
+                        className='text-indigo-600 dark:text-indigo-400 shrink-0'>
                         <BsChevronDown size={16} />
                       </motion.span>
                     </button>
@@ -374,7 +374,7 @@ hover:bg-slate-100 transition'>
                       <motion.p
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className='px-6 pb-5 text-sm text-slate-500 leading-relaxed'>
+                        className='px-6 pb-5 text-sm text-slate-500 dark:text-slate-400 leading-relaxed'>
                         {item.a}
                       </motion.p>
                     )}
@@ -400,7 +400,7 @@ hover:bg-slate-100 transition'>
               onClick={() => goTo('/interview')}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              className='mt-8 bg-white text-indigo-700 font-semibold px-10 py-3 rounded-full shadow-md hover:bg-indigo-50 transition'>
+              className='mt-8 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 font-semibold px-10 py-3 rounded-full shadow-md hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition'>
               Start Mock Interview
             </motion.button>
           </motion.div>

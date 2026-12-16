@@ -27,7 +27,7 @@ function InterviewReport() {
   if (!report) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-slate-500 text-lg">
+        <p className="text-slate-500 dark:text-slate-400 text-lg">
           Loading Report...
         </p>
       </div>

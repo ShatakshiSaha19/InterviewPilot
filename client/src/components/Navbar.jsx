@@ -11,6 +11,7 @@ import { ServerURL } from '../App';
 import { useDispatch } from 'react-redux';
 import { setUserData } from '../redux/userSlice.js';
 import AuthModel from './AuthModel.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 function Navbar() {
   const { userData } = useSelector((state) => state.user)
   const [showCreditPopup, setShowCreditPopup] = useState(false)
@@ -34,13 +35,13 @@ function Navbar() {
     }
   }
   return (
-    <div className=' bg-[#f1f3fb] flex justify-center px-4 pt-6'>
+    <div className=' bg-[#f1f3fb] dark:bg-slate-950 flex justify-center px-4 pt-6'>
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}//upar se niche aane ka effect -40 to 0
         transition={{ duration: 0.3 }}
 
-        className='w-full max-w-6xl bg-white rounded-[24px] shadow-sm border border-slate-200 px-8 py-4 flex justify-between items-center relative'>
+        className='w-full max-w-6xl bg-white dark:bg-slate-900 rounded-[24px] shadow-sm border border-slate-200 dark:border-slate-700 px-8 py-4 flex justify-between items-center relative'>
         <div className='flex items-center gap-3 cursor-pointer'>
           <div className='bg-indigo-600 text-white p-2 rounded-lg'>
             <BsRobot size={18} />
@@ -48,6 +49,7 @@ function Navbar() {
           <h1 className='font-semibold hidden md:block text-lg'>InterviewIQ.AI</h1>
         </div>
         <div className='flex items-center gap-6 relative'>
+          <ThemeToggle />
           <div className='relative'>
             <button onClick={() => {
               if(!userData){
@@ -57,13 +59,13 @@ function Navbar() {
               setShowCreditPopup(!showCreditPopup);
               setShowUserPopup(false)
 
-            }} className='flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-full text-md hover:bg-slate-200 transition'>
+            }} className='flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-full text-md hover:bg-slate-200 dark:hover:bg-slate-700 transition'>
               <BsCoin size={20} />
               {userData?.credits || 0}
             </button>
             {showCreditPopup && (
-              <div className='absolute right-[-50px] mt-3 w-64 bg-white shadow-xl border border-slate-200 rounded-xl p-5 z-50'>
-                <p className='text-sm text-slate-600 mb-4'>Need more credits to continue interview?</p>
+              <div className='absolute right-[-50px] mt-3 w-64 bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-700 rounded-xl p-5 z-50'>
+                <p className='text-sm text-slate-600 dark:text-slate-300 mb-4'>Need more credits to continue interview?</p>
                 <button onClick={() => navigate('/pricing')} className='w-full bg-indigo-600 text-white py-2 rounded-lg text-sm'>Buy more credits</button>
               </div>
             )}
@@ -84,11 +86,11 @@ function Navbar() {
                 : <FaUserAstronaut size={16} />}
             </button>
             {showUserPopup && (
-              <div className='absolute right-0 mt-3 w-48 bg-white shadow-xl border border-slate-200 rounded-xl p-4 z-50'>
+              <div className='absolute right-0 mt-3 w-48 bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-700 rounded-xl p-4 z-50'>
                 <p className='text-md text-blue-500 font-medium mb-1'>{userData?.name}</p>
 
                 <button onClick={() => navigate("/history")}
-                  className='w-full text-left text-sm py-2 hover:text-slate-900 text-slate-600'>Interview History</button>
+                  className='w-full text-left text-sm py-2 hover:text-slate-900 dark:hover:text-white text-slate-600 dark:text-slate-300'>Interview History</button>
 
                 <button onClick={handleLogout} className='w-full text-left text-sm py-2 flex items-center gap-2 text-red-500'>
                   <HiOutlineLogout size={16} />

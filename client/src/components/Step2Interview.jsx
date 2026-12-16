@@ -320,10 +320,10 @@ function Step2Interview({ interViewData, onFinish }) {
 
 
   return (
-    <div className='min-h-screen bg-linear-to-br from-violet-50 via-white to-indigo-100 flex items-center justify-center p-4 sm:p-6'>
-      <div className='w-full max-w-350 min-h-[80vh] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col lg:flex-row overflow-hidden'>
+    <div className='min-h-screen bg-linear-to-br from-violet-50 dark:from-slate-950 via-white dark:via-slate-950 to-indigo-100 dark:to-slate-900 flex items-center justify-center p-4 sm:p-6'>
+      <div className='w-full max-w-350 min-h-[80vh] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col lg:flex-row overflow-hidden'>
         {/* video section */}
-        <div className='w-full lg:w-[35%] bg-white flex flex-col items-center p-6 space-y-6 border-r border-slate-200'>
+        <div className='w-full lg:w-[35%] bg-white dark:bg-slate-900 flex flex-col items-center p-6 space-y-6 border-r border-slate-200 dark:border-slate-700'>
           <div className='w-full max-w-md rounded-2xl overflow-hidden shadow-xl'>
             <video
               src={videoSource}
@@ -337,40 +337,40 @@ function Step2Interview({ interViewData, onFinish }) {
           </div>
           {/* subtitle  */}
           {subtitle && (
-            <div className='w-full max-w-md bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-sm'>
-              <p className='text-slate-700 text-sm sm:text-base font-medium text-center leading-relaxed'>{subtitle}</p>
+            <div className='w-full max-w-md bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm'>
+              <p className='text-slate-700 dark:text-slate-200 text-sm sm:text-base font-medium text-center leading-relaxed'>{subtitle}</p>
 
             </div>
           )}
 
           {/* timer Area */}
-          <div className='w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-md p-6 space-y-5'>
+          <div className='w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-md p-6 space-y-5'>
             <div className='flex justify-between items-center'>
-              <span className='text-sm text-slate-500'>
+              <span className='text-sm text-slate-500 dark:text-slate-400'>
                 Interview Status
               </span>
-              {isAIPlaying && <span className='text-sm font-semibold text-violet-600'>
+              {isAIPlaying && <span className='text-sm font-semibold text-violet-600 dark:text-violet-400'>
                 {isAIPlaying ? "AI Speaking" : ""}
               </span>}
             </div>
-            <div className='h-px bg-slate-200'></div>
+            <div className='h-px bg-slate-200 dark:bg-slate-700'></div>
             <div className='flex justify-center'>
 
 
 
               <Timer timeLeft={timeLeft} totalTime={currentQuestion?.timeLimit || 60} />
             </div>
-            <div className="h-px bg-slate-200"></div>
+            <div className="h-px bg-slate-200 dark:bg-slate-700"></div>
 
             <div className='grid grid-cols-2 gap-6 text-center'>
               <div>
-                <span className='text-2xl font-bold text-violet-600'>{currentIndex + 1}</span>
-                <span className='text-xs text-slate-400'>Current Questions</span>
+                <span className='text-2xl font-bold text-violet-600 dark:text-violet-400'>{currentIndex + 1}</span>
+                <span className='text-xs text-slate-400 dark:text-slate-500'>Current Questions</span>
               </div>
 
               <div>
-                <span className='text-2xl font-bold text-violet-600'>{questions.length}</span>
-                <span className='text-xs text-slate-400'>Total Questions</span>
+                <span className='text-2xl font-bold text-violet-600 dark:text-violet-400'>{questions.length}</span>
+                <span className='text-xs text-slate-400 dark:text-slate-500'>Total Questions</span>
               </div>
             </div>
 
@@ -381,17 +381,17 @@ function Step2Interview({ interViewData, onFinish }) {
         {/* Text section */}
 
         <div className='flex-1 flex flex-col p-4 sm:p-6 md:p-8 relative'>
-          <h2 className='text-xl sm:text-2xl font-bold text-violet-600 mb-6'>
+          <h2 className='text-xl sm:text-2xl font-bold text-violet-600 dark:text-violet-400 mb-6'>
             AI Smart Interview
           </h2>
 
 
-          {!isIntroPhase && (<div className='relative mb-6 bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm'>
-            <p className='text-xs sm:text-sm text-slate-400 mb-2'>
+          {!isIntroPhase && (<div className='relative mb-6 bg-slate-50 dark:bg-slate-800 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm'>
+            <p className='text-xs sm:text-sm text-slate-400 dark:text-slate-500 mb-2'>
               Question {currentIndex + 1} of {questions.length}
             </p>
 
-            <div className='text-base sm:text-lg font-semibold text-slate-800 leading-relaxed '>{currentQuestion?.question}</div>
+            <div className='text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100 leading-relaxed '>{currentQuestion?.question}</div>
 
 
           </div>)}
@@ -401,7 +401,7 @@ function Step2Interview({ interViewData, onFinish }) {
             placeholder="Type your answer here..."
             onChange={(e) => setAnswer(e.target.value)}
             value={answer}
-            className="flex-1 bg-slate-100 p-4 sm:p-6 rounded-2xl resize-none outline-none border border-slate-200 focus:ring-2 focus:ring-violet-500 transition text-slate-800" />
+            className="flex-1 bg-slate-100 dark:bg-slate-800 p-4 sm:p-6 rounded-2xl resize-none outline-none border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-violet-500 transition text-slate-800 dark:text-slate-100" />
 
           {!feedback ? (<div className='flex items-center gap-4 mt-6'>
             <motion.button
@@ -426,8 +426,8 @@ function Step2Interview({ interViewData, onFinish }) {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className='mt-6 bg-violet-50 border border-violet-200 p-5 rounded-2xl shadow-sm'>
-              <p className='text-violet-700 font-medium mb-4'>{feedback}</p>
+              className='mt-6 bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-800 p-5 rounded-2xl shadow-sm'>
+              <p className='text-violet-700 dark:text-violet-300 font-medium mb-4'>{feedback}</p>
 
               <button
                 onClick={handleNext}

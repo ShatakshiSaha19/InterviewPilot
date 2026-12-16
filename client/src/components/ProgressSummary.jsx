@@ -56,7 +56,7 @@ function ProgressSummary({ interviews }) {
 
   return (
     <div className='mb-10 space-y-6'>
-      <h2 className='text-xl font-semibold text-slate-800'>My Progress</h2>
+      <h2 className='text-xl font-semibold text-slate-800 dark:text-slate-100'>My Progress</h2>
 
       <div className='grid grid-cols-1 sm:grid-cols-3 gap-6'>
         {cards.map((card, index) => (
@@ -64,13 +64,13 @@ function ProgressSummary({ interviews }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: index * 0.1 }}
-            className='bg-white p-6 rounded-2xl shadow-md border border-slate-100 flex items-center gap-4'>
-            <div className='bg-indigo-50 text-indigo-600 w-12 h-12 rounded-xl flex items-center justify-center'>
+            className='bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-md border border-slate-100 dark:border-slate-800 flex items-center gap-4'>
+            <div className='bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 w-12 h-12 rounded-xl flex items-center justify-center'>
               {card.icon}
             </div>
             <div>
-              <p className='text-2xl font-bold text-slate-800'>{card.value}</p>
-              <p className='text-xs text-slate-400'>{card.label}</p>
+              <p className='text-2xl font-bold text-slate-800 dark:text-slate-100'>{card.value}</p>
+              <p className='text-xs text-slate-400 dark:text-slate-500'>{card.label}</p>
             </div>
           </motion.div>
         ))}
@@ -80,11 +80,11 @@ function ProgressSummary({ interviews }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        className='bg-white p-6 rounded-2xl shadow-md border border-slate-100'>
-        <h3 className='text-base font-semibold text-slate-700 mb-4'>Score Trend</h3>
+        className='bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-md border border-slate-100 dark:border-slate-800'>
+        <h3 className='text-base font-semibold text-slate-700 dark:text-slate-200 mb-4'>Score Trend</h3>
 
         {chartData.length < 2 ? (
-          <p className='text-sm text-slate-500 text-center py-10'>
+          <p className='text-sm text-slate-500 dark:text-slate-400 text-center py-10'>
             Complete at least 2 interviews to see your score trend.
           </p>
         ) : (

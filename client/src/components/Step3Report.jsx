@@ -12,7 +12,7 @@ function Step3Report({ report }) {
   if (!report) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-slate-500 text-lg">Loading Report...</p>
+        <p className="text-slate-500 dark:text-slate-400 text-lg">Loading Report...</p>
       </div>
     );
   }
@@ -174,19 +174,19 @@ function Step3Report({ report }) {
   };
 
   return (
-    <div className='min-h-screen bg-linear-to-br from-slate-50 to-indigo-50 px-4 sm:px-6 lg:px-10 py-8'>
+    <div className='min-h-screen bg-linear-to-br from-slate-50 dark:from-slate-950 to-indigo-50 dark:to-slate-900 px-4 sm:px-6 lg:px-10 py-8'>
       <div className='mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
 
         <div className='md:mb-10 w-full flex items-start gap-4 flex-wrap'>
           <button
             onClick={() => navigate("/history")}
-            className='mt-1 p-3 rounded-full bg-white shadow hover:shadow-md transition'><FaArrowLeft className='text-slate-600' /></button>
+            className='mt-1 p-3 rounded-full bg-white dark:bg-slate-900 shadow hover:shadow-md transition'><FaArrowLeft className='text-slate-600 dark:text-slate-300' /></button>
 
           <div>
-            <h1 className='text-3xl font-bold flex-nowrap text-slate-800'>
+            <h1 className='text-3xl font-bold flex-nowrap text-slate-800 dark:text-slate-100'>
               Interview Analytics Dashboard
             </h1>
-            <p className='text-slate-500 mt-2'>
+            <p className='text-slate-500 dark:text-slate-400 mt-2'>
               AI-powered performance insights
             </p>
 
@@ -203,8 +203,8 @@ function Step3Report({ report }) {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="bg-white rounded-2xl sm:rounded-3xl shadow-lg p-6 sm:p-8 text-center">
-            <h3 className="text-slate-500 mb-4 sm:mb-6 text-sm sm:text-base">
+            className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-lg p-6 sm:p-8 text-center">
+            <h3 className="text-slate-500 dark:text-slate-400 mb-4 sm:mb-6 text-sm sm:text-base">
               Overall Performance
             </h3>
             <div className='relative w-20 h-20 sm:w-25 sm:h-25 mx-auto'>
@@ -221,14 +221,14 @@ function Step3Report({ report }) {
               />
             </div>
             <div className="mt-4">
-              <p className="text-slate-400 mt-3 text-xs sm:text-sm">
+              <p className="text-slate-400 dark:text-slate-500 mt-3 text-xs sm:text-sm">
                 Out of 10
               </p>
-              <p className="font-semibold text-slate-800 text-sm sm:text-base">
+              <p className="font-semibold text-slate-800 dark:text-slate-100 text-sm sm:text-base">
                 {performanceText}
               </p>
 
-              <p className="text-slate-500 text-xs sm:text-sm mt-1">
+              <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1">
                 {shortTagline}
               </p>
             </div>
@@ -237,8 +237,8 @@ function Step3Report({ report }) {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className='bg-white rounded-2xl sm:rounded-3xl shadow-lg p-6 sm:p-8'>
-            <h3 className="text-base sm:text-lg font-semibold text-slate-700 mb-6">
+            className='bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-lg p-6 sm:p-8'>
+            <h3 className="text-base sm:text-lg font-semibold text-slate-700 dark:text-slate-200 mb-6">
               Skill Evaluation
             </h3>
 
@@ -249,9 +249,9 @@ function Step3Report({ report }) {
                     <div className='flex justify-between mb-2 text-sm sm:text-base'>
 
                       <span>{s.label}</span>
-                      <span className='font-semibold text-indigo-600'>{s.value}</span>
+                      <span className='font-semibold text-indigo-600 dark:text-indigo-400'>{s.value}</span>
                     </div>
-                    <div className='bg-slate-200 h-2 sm:h-3 rounded-full'>
+                    <div className='bg-slate-200 dark:bg-slate-700 h-2 sm:h-3 rounded-full'>
                       <div className='bg-indigo-500 h-full rounded-full'
                         style={{ width: `${s.value * 10}%` }}
 
@@ -275,8 +275,8 @@ function Step3Report({ report }) {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className='bg-white rounded-2xl sm:rounded-3xl shadow-lg p-5 sm:p-8'>
-            <h3 className="text-base sm:text-lg font-semibold text-slate-700 mb-4 sm:mb-6">
+            className='bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-lg p-5 sm:p-8'>
+            <h3 className="text-base sm:text-lg font-semibold text-slate-700 dark:text-slate-200 mb-4 sm:mb-6">
               Performance Trend
             </h3>
 
@@ -305,34 +305,34 @@ function Step3Report({ report }) {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className='bg-white rounded-2xl sm:rounded-3xl shadow-lg p-5 sm:p-8'>
-            <h3 className="text-base sm:text-lg font-semibold text-slate-700 mb-6">
+            className='bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-lg p-5 sm:p-8'>
+            <h3 className="text-base sm:text-lg font-semibold text-slate-700 dark:text-slate-200 mb-6">
               Question Breakdown
             </h3>
             <div className='space-y-6'>
               {questionWiseScore.map((q, i) => (
-                <div key={i} className='bg-slate-50 p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200'>
+                <div key={i} className='bg-slate-50 dark:bg-slate-800 p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-700'>
                   <div className='flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4'>
                     <div>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-slate-400 dark:text-slate-500">
                         Question {i + 1}
                       </p>
 
-                      <p className="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
+                      <p className="font-semibold text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed">
                         {q.question || "Question not available"}
                       </p>
                     </div>
 
-                    <div className='bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full font-bold text-xs sm:text-sm w-fit'>
+                    <div className='bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 px-3 py-1 rounded-full font-bold text-xs sm:text-sm w-fit'>
                       {q.score ?? 0}/10
                     </div>
 
                   </div>
-                  <div className='bg-indigo-50 border border-indigo-200 p-4 rounded-lg'>
-                    <p className='text-xs text-indigo-600 font-semibold mb-1'>
+                  <div className='bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-800 p-4 rounded-lg'>
+                    <p className='text-xs text-indigo-600 dark:text-indigo-400 font-semibold mb-1'>
                       AI Feedback
                     </p>
-                    <p className='text-sm text-slate-700 leading-relaxed'>
+                    <p className='text-sm text-slate-700 dark:text-slate-200 leading-relaxed'>
                       {q.feedback && q.feedback.trim() !== ""
                         ? q.feedback
                         : "No feedback available for this question."}
