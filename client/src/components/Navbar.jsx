@@ -35,7 +35,7 @@ function Navbar() {
     }
   }
   return (
-    <div className=' bg-[#f1f3fb] dark:bg-slate-950 flex justify-center px-4 pt-6'>
+    <div className=' bg-[#f1f3fb] dark:bg-transparent flex justify-center px-4 pt-6'>
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}//upar se niche aane ka effect -40 to 0

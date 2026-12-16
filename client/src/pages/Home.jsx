@@ -81,7 +81,7 @@ function Home() {
   ]
 
   return (
-    <div className='min-h-screen bg-[#f1f3fb] dark:bg-slate-950 flex flex-col'>
+    <div className='min-h-screen bg-[#f1f3fb] dark:bg-transparent flex flex-col'>
       <Navbar />
       <div className='flex-1 px-6 py-20'>
         <div className='max-w-6xl mx-auto'>

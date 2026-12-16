@@ -27,7 +27,7 @@ function InterviewHistory() {
 
   }, [])
   return (
-    <div className='min-h-screen bg-linear-to-br from-slate-50 dark:from-slate-950 to-violet-50 dark:to-slate-900 py-10' >
+    <div className='min-h-screen bg-linear-to-br from-slate-50 to-violet-50 dark:bg-none py-10' >
       <div className='w-[90vw] lg:w-[70vw] max-w-[90%] mx-auto'>
 
         <div className='mb-10 w-full flex items-start gap-4 flex-wrap'>

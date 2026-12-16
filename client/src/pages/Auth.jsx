@@ -28,7 +28,7 @@ function Auth({ isModel = false }) {
   return (
     <div className={`
   w-full
-  ${isModel ? "py-4" : "min-h-screen bg-[#f1f3fb] dark:bg-slate-950 flex items-center justify-center px-6 py-20"}
+  ${isModel ? "py-4" : "min-h-screen bg-[#f1f3fb] dark:bg-transparent flex items-center justify-center px-6 py-20"}
 `}>
       <motion.div
         initial={{ opacity: 0, y: -40 }}

@@ -320,7 +320,7 @@ function Step2Interview({ interViewData, onFinish }) {
 
 
   return (
-    <div className='min-h-screen bg-linear-to-br from-violet-50 dark:from-slate-950 via-white dark:via-slate-950 to-indigo-100 dark:to-slate-900 flex items-center justify-center p-4 sm:p-6'>
+    <div className='min-h-screen bg-linear-to-br from-violet-50 via-white to-indigo-100 dark:bg-none flex items-center justify-center p-4 sm:p-6'>
       <div className='w-full max-w-350 min-h-[80vh] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col lg:flex-row overflow-hidden'>
         {/* video section */}
         <div className='w-full lg:w-[35%] bg-white dark:bg-slate-900 flex flex-col items-center p-6 space-y-6 border-r border-slate-200 dark:border-slate-700'>

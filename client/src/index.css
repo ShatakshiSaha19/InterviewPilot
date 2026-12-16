@@ -8,8 +8,48 @@
     color-scheme: dark; /* native inputs, selects and scrollbars turn dark too */
   }
   .dark body {
-    background-color: var(--color-slate-950);
-    color: var(--color-slate-100);
+    background-color: #0b1022; /* a softer navy than pure slate-950 */
+    color: var(--color-slate-200);
+  }
+}
+
+/* dark mode: a soft, slowly drifting glow behind every page.
+   Pages are transparent in dark mode, so this layer shows through around the cards. */
+.dark body::before,
+.dark body::after {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+}
+.dark body::before {
+  background:
+    radial-gradient(38% 32% at 22% 28%, rgb(99 102 241 / 0.30), transparent 70%),
+    radial-gradient(34% 30% at 78% 72%, rgb(139 92 246 / 0.24), transparent 70%);
+  animation: glow-drift-a 28s ease-in-out infinite alternate;
+}
+.dark body::after {
+  background:
+    radial-gradient(28% 26% at 72% 24%, rgb(56 189 248 / 0.12), transparent 70%),
+    radial-gradient(30% 28% at 30% 78%, rgb(168 85 247 / 0.17), transparent 70%);
+  animation: glow-drift-b 36s ease-in-out infinite alternate;
+}
+@keyframes glow-drift-a {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(6%, 4%, 0) scale(1.08); }
+  100% { transform: translate3d(-4%, 6%, 0) scale(1); }
+}
+@keyframes glow-drift-b {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(-6%, -5%, 0) rotate(10deg); }
+}
+/* respect the "reduce motion" system setting: keep the glow, stop the movement */
+@media (prefers-reduced-motion: reduce) {
+  .dark body::before,
+  .dark body::after {
+    animation: none;
   }
 }
 

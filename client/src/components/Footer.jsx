@@ -14,7 +14,7 @@ function Footer() {
   ]
 
   return (
-    <div className='bg-[#f1f3fb] dark:bg-slate-950 flex justify-center px-4 pb-10 py-4 pt-10'>
+    <div className='bg-[#f1f3fb] dark:bg-transparent flex justify-center px-4 pb-10 py-4 pt-10'>
       <div className='w-full max-w-6xl bg-white dark:bg-slate-900 rounded-[24px] shadow-sm border border-slate-200 dark:border-slate-700 py-8 px-6 text-center'>
         <div className='flex justify-center items-center gap-3 mb-3'>
           <div className='bg-indigo-600 text-white p-2 rounded-lg'><BsSendFill size={16} /></div>

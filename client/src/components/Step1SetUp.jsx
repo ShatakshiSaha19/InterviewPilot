@@ -94,7 +94,7 @@ setLoading(false);
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className='min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 dark:from-slate-950 to-slate-200 dark:to-slate-900 px-4'>
+      className='min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 dark:bg-none px-4'>
       <div className='w-full max-w-6xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl grid md:grid-cols-2 overflow-hidden'>
 
         <motion.div

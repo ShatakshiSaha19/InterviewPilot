@@ -105,7 +105,7 @@ dispatch(setUserData(verifypay.data.user))
 }
 
 return (
-  <div className='min-h-screen bg-gradient-to-br from-slate-50 dark:from-slate-950 to-violet-50 dark:to-slate-900 py-16 px-6'>
+  <div className='min-h-screen bg-gradient-to-br from-slate-50 to-violet-50 dark:bg-none py-16 px-6'>
 
     <div className='max-w-6xl mx-auto mb-14 flex items-start gap-4'>
 

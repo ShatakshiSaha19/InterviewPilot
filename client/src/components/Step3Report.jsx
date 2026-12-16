@@ -174,7 +174,7 @@ function Step3Report({ report }) {
   };
 
   return (
-    <div className='min-h-screen bg-linear-to-br from-slate-50 dark:from-slate-950 to-indigo-50 dark:to-slate-900 px-4 sm:px-6 lg:px-10 py-8'>
+    <div className='min-h-screen bg-linear-to-br from-slate-50 to-indigo-50 dark:bg-none px-4 sm:px-6 lg:px-10 py-8'>
       <div className='mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
 
         <div className='md:mb-10 w-full flex items-start gap-4 flex-wrap'>
