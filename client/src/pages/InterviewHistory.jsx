@@ -79,7 +79,7 @@ function InterviewHistory() {
                     {/* SCORE */}
                     <div className="text-right">
                       <p className="text-xl font-bold text-violet-600">
-                        {item.finalScore || 0}/10
+                        {Number((item.finalScore || 0).toFixed(1))}/10
                       </p>
                       <p className="text-xs text-slate-400">
                         Overall Score

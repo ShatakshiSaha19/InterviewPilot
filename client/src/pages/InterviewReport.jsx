@@ -13,7 +13,10 @@ function InterviewReport() {
         const result = await axios.get(ServerURL + "/api/interview/report/" + id, { withCredentials: true })
 
         console.log(result.data)
-        setReport(result.data)
+        setReport({
+          ...result.data,
+          finalScore: Number((result.data.finalScore || 0).toFixed(1))
+        })
       } catch (error) {
         console.log(error)
       }
