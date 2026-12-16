@@ -13,7 +13,11 @@ import {
   BsMic,
   BsClock,
   BsBarChart,
-  BsFileEarmarkText
+  BsFileEarmarkText,
+  BsListCheck,
+  BsSpeedometer2,
+  BsFiletypePdf,
+  BsChevronDown
 } from "react-icons/bs";
 
 import { HiSparkles } from "react-icons/hi";
@@ -30,7 +34,52 @@ import Footer from '../components/Footer.jsx';
 function Home() {
   const { userData } = useSelector((state) => state.user)
   const [showAuth, setShowAuth] = useState(false)
+  const [openFaq, setOpenFaq] = useState(null)
   const navigate = useNavigate()
+
+  // same rule for every button: ask to log in first, otherwise open the page
+  const goTo = (path) => {
+    if (!userData) {
+      setShowAuth(true)
+      return;
+    }
+    navigate(path)
+  }
+
+  const highlights = [
+    { icon: <BsListCheck size={16} />, text: "5 tailored questions" },
+    { icon: <BsSpeedometer2 size={16} />, text: "3 skill scores per answer" },
+    { icon: <BsMic size={16} />, text: "Timed voice answers" },
+    { icon: <BsFiletypePdf size={16} />, text: "Instant PDF report" },
+  ]
+
+  const faqs = [
+    {
+      q: "Is InterviewIQ free to use?",
+      a: "Yes, to start. Every new account gets 100 free credits and one interview uses 50, so your first 2 interviews are free. You can buy more credits from the Pricing page anytime."
+    },
+    {
+      q: "Do I need to upload my resume?",
+      a: "No, it is optional. If you upload a PDF resume, the AI reads your projects and skills and asks questions about them. Without it, questions are based on your role and experience."
+    },
+    {
+      q: "Which browser works best?",
+      a: "Use Chrome or Edge to answer by voice, since they support speech recognition. In other browsers you can simply type your answers."
+    },
+    {
+      q: "How are my answers scored?",
+      a: "Each answer is scored from 0 to 10 on confidence, communication and correctness, with short feedback. Your final score is the average across all questions."
+    },
+    {
+      q: "How long does one interview take?",
+      a: "About 10 minutes. You get 5 questions, from easy to hard, with 60 to 120 seconds to answer each one."
+    },
+    {
+      q: "Can I see my past interviews?",
+      a: "Yes. The History page lists every interview with your progress chart, and you can reopen any report or download it as a PDF."
+    },
+  ]
+
   return (
     <div className='min-h-screen bg-[#f1f3fb] flex flex-col'>
       <Navbar />
@@ -39,7 +88,7 @@ function Home() {
           <div className='flex justify-center mb-6'>
             <div className='bg-slate-100 text-slate-600 text-sm px-4 py-2 rounded-full flex items-center gap-2'>
               <HiSparkles size={16} className='bg-indigo-50 text-indigo-600' />
-              AI Powered Smart Interview Platform
+              Your Personal AI Interview Coach
             </div>
           </div>
           <div className='text-center mb-28'>
@@ -48,10 +97,10 @@ function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               className='text-4xl md:text-6xl font-semibold leading-tight max-w-4xl mx-auto'>
-              Practice Interviews with
+              Ace Your Next Interview with{" "}
               <span className='relative inline-block'>
                 <span className='bg-indigo-100 text-indigo-600 px-5 py-1 rounded-full'>
-                  AI Intelligence
+                  AI Practice
                 </span>
               </span>
 
@@ -61,39 +110,42 @@ function Home() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8 }}
               className='text-slate-500 mt-6 max-w-2xl mx-auto text-lg'>
-              Role-based mock interviews with smart follow-ups,
-              adaptive difficulty and real-time performance
-              evaluation.
+              Mock interviews tailored to your role and resume, with
+              questions that get tougher as you go and instant
+              feedback on every answer.
             </motion.p>
             <div className='flex flex-wrap justify-center gap-4 mt-10'>
               <motion.button
-                onClick={() => {
-                  if (!userData) {
-                    setShowAuth(true)
-                    return;
-                  }
-                  navigate('/interview')
-                }}
+                onClick={() => goTo('/interview')}
                 whileHover={{ opacity: 0.9, scale: 1.03 }}
                 whileTap={{ opacity: 1, scale: 0.98 }}
                 className='bg-indigo-600 text-white px-10 py-3 rounded-full hover:opacity-90 transition shadow-md'>
-                Start Interview
+                Start Mock Interview
               </motion.button>
               <motion.button
-                onClick={() => {
-                  if (!userData) {
-                    setShowAuth(true)
-                    return;
-                  }
-                  navigate('/history')
-                }}
+                onClick={() => goTo('/history')}
                 whileHover={{ opacity: 0.9, scale: 1.03 }}
                 whileTap={{ opacity: 1, scale: 0.98 }}
                 className='border border-slate-300 px-10 py-3 rounded-full
 hover:bg-slate-100 transition'>
-                View History
+                My Interviews
               </motion.button>
             </div>
+
+            {/* highlights strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className='flex flex-wrap justify-center gap-3 mt-10'>
+              {highlights.map((item) => (
+                <div key={item.text}
+                  className='flex items-center gap-2 bg-white border border-indigo-100 text-slate-600 text-sm px-4 py-2 rounded-full shadow-sm'>
+                  <span className='text-indigo-600'>{item.icon}</span>
+                  {item.text}
+                </div>
+              ))}
+            </motion.div>
 
           </div>
           <div className='flex flex-col md:flex-row justify-center items-center gap-10 mb-28'>
@@ -102,20 +154,20 @@ hover:bg-slate-100 transition'>
                 {
                   icon: <BsRobot size={24} />,
                   step: "STEP 1",
-                  title: "Role & Experience Selection",
-                  desc: "AI adjusts difficulty based on selected job role."
+                  title: "Pick Your Role & Level",
+                  desc: "Questions are tuned to the job and experience you choose."
                 },
                 {
                   icon: <BsMic size={24} />,
                   step: "STEP 2",
-                  title: "Smart Voice Interview",
-                  desc: "Dynamic follow-up questions based on your answers."
+                  title: "Talk to Your AI Interviewer",
+                  desc: "Hear each question aloud and answer in your own voice."
                 },
                 {
                   icon: <BsClock size={24} />,
                   step: "STEP 3",
-                  title: "Timer Based Simulation",
-                  desc: "Real interview pressure with time tracking"
+                  title: "Beat the Clock",
+                  desc: "A countdown on every question builds real interview pressure."
                 }
               ].map((item, index) => (
                 <motion.div key={index}
@@ -155,8 +207,8 @@ hover:bg-slate-100 transition'>
               transition={{ duration: 0.6 }}
               className='text-4xl font-semibold text-center mb-16'
             >
-              Advanced AI{" "}
-              <span className="text-indigo-600">Capabilities</span>
+              Everything You Need to{" "}
+              <span className="text-indigo-600">Prepare</span>
             </motion.h2>
             <div className='grid md:grid-cols-2 gap-10'>
               {
@@ -164,26 +216,26 @@ hover:bg-slate-100 transition'>
                   {
                     image: evalImg,
                     icon: <BsBarChart size={20} />,
-                    title: "AI Answer Evaluation",
-                    desc: "Scores communication, technical accuracy and confidence."
+                    title: "Instant Answer Scoring",
+                    desc: "Every answer is rated on confidence, communication and correctness."
                   },
                   {
                     image: resumeImg,
                     icon: <BsFileEarmarkText size={20} />,
-                    title: "Resume Based Interview",
-                    desc: "Project-specific questions based on uploaded resume."
+                    title: "Questions From Your Resume",
+                    desc: "Upload your resume and get asked about your own projects and skills."
                   },
                   {
                     image: pdfImg,
                     icon: <BsFileEarmarkText size={20} />,
-                    title: "Downloadable PDF Report",
-                    desc: "Detailed strengths, weaknesses and improvement insights."
+                    title: "Report You Can Keep",
+                    desc: "Download a PDF with your scores, feedback and tips to improve."
                   },
                   {
                     image: analyticsImg,
                     icon: <BsBarChart size={20} />,
-                    title: "History & Analytics",
-                    desc: "Track progress with performance graphs and topic analysis."
+                    title: "Progress Tracking",
+                    desc: "See all past interviews and watch your score trend over time."
                   }
                 ].map((item, index) => (
                   <motion.div key={index}
@@ -224,31 +276,31 @@ hover:bg-slate-100 transition'>
               transition={{ duration: 0.6 }}
               className='text-4xl font-semibold text-center mb-16'
             >
-              Multiple Interview{" "}
-              <span className="text-indigo-600">Modes</span>
+              Practice{" "}
+              <span className="text-indigo-600">Your Way</span>
             </motion.h2>
             <div className='grid md:grid-cols-2 gap-10'>
               {
                 [
                   {
                     img: hrImg,
-                    title: "HR Interview Mode",
-                    desc: "Behavioral and communication based evaluation."
+                    title: "HR Round",
+                    desc: "Behavioural questions that test how you communicate."
                   },
                   {
                     img: techImg,
-                    title: "Technical Mode",
-                    desc: "Deep technical questioning based on selected role."
+                    title: "Technical Round",
+                    desc: "In-depth questions on the skills your role needs."
                   },
                   {
                     img: confidenceImg,
-                    title: "Confidence Detection",
-                    desc: "Basic tone and voice analysis insights."
+                    title: "Confidence Score",
+                    desc: "Find out how clear and confident your answers sound."
                   },
                   {
                     img: creditImg,
-                    title: "Credits System",
-                    desc: "Unlock premium interview sessions easily."
+                    title: "Flexible Credits",
+                    desc: "Start free, then top up whenever you need more sessions."
                   }
                 ].map((mode, index) => (
                   <motion.div key={index}
@@ -287,6 +339,71 @@ hover:bg-slate-100 transition'>
 
           </div>
 
+          {/* FAQ */}
+          <div className='mb-32'>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className='text-4xl font-semibold text-center mb-16'
+            >
+              Frequently Asked{" "}
+              <span className="text-indigo-600">Questions</span>
+            </motion.h2>
+            <div className='max-w-3xl mx-auto space-y-4'>
+              {faqs.map((item, index) => {
+                const isOpen = openFaq === index
+                return (
+                  <motion.div key={item.q}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: index * 0.05 }}
+                    className='bg-white border border-slate-200 rounded-2xl shadow-sm'>
+                    <button
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                      className='w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-medium text-slate-800'>
+                      {item.q}
+                      <motion.span
+                        animate={{ rotate: isOpen ? 180 : 0 }}
+                        transition={{ duration: 0.2 }}
+                        className='text-indigo-600 shrink-0'>
+                        <BsChevronDown size={16} />
+                      </motion.span>
+                    </button>
+                    {isOpen && (
+                      <motion.p
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className='px-6 pb-5 text-sm text-slate-500 leading-relaxed'>
+                        {item.a}
+                      </motion.p>
+                    )}
+                  </motion.div>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* call-to-action banner */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className='bg-gradient-to-r from-indigo-600 to-violet-600 rounded-3xl px-8 py-14 text-center text-white shadow-xl'>
+            <h2 className='text-3xl md:text-4xl font-semibold'>
+              Ready for your next interview?
+            </h2>
+            <p className='text-indigo-100 mt-4 max-w-xl mx-auto'>
+              Practise today and walk in confident tomorrow. Your first 2 interviews are on us.
+            </p>
+            <motion.button
+              onClick={() => goTo('/interview')}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className='mt-8 bg-white text-indigo-700 font-semibold px-10 py-3 rounded-full shadow-md hover:bg-indigo-50 transition'>
+              Start Mock Interview
+            </motion.button>
+          </motion.div>
 
         </div>
       </div>
