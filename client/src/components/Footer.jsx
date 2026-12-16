@@ -1,5 +1,4 @@
 import { BsRobot } from 'react-icons/bs'
-import { FaGithub } from 'react-icons/fa'
 import { useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
@@ -34,12 +33,6 @@ function Footer() {
               {link.label}
             </button>
           ))}
-          <a href="https://github.com/ShatakshiSaha19/interviewIQ"
-            target="_blank"
-            rel="noopener noreferrer"
-            className='flex items-center gap-1 text-slate-600 hover:text-indigo-600 transition'>
-            <FaGithub size={15} /> GitHub
-          </a>
         </div>
 
         <div className='h-px bg-slate-100 my-6'></div>

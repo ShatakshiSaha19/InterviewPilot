@@ -21,6 +21,7 @@ Built with the **MERN stack** (MongoDB, Express, React, Node.js), **Firebase Goo
 - **Analytics dashboard**: overall score, skill bars, a score-per-question trend chart and feedback for each question.
 - **PDF report**: download your interview report as a PDF.
 - **Interview history**: see all your past interviews and reopen any report.
+- **My Progress dashboard**: interviews taken, average and best score, and a score-trend chart across your completed interviews.
 - **Credits and payments**: new users get 100 free credits and each interview costs 50. You can buy more credit packs through Razorpay, and every payment is checked on the server before credits are added.
 
 ---
@@ -73,8 +74,8 @@ interviewIQ/
 │       ├── main.jsx             # Router + Redux Provider
 │       ├── redux/               # store + userSlice
 │       ├── utils/firebase.js    # Firebase app, auth and Google provider
-│       ├── pages/               # Home, Auth, InterviewPage, InterviewHistory, InterviewReport, Pricing
-│       ├── components/          # Navbar, Footer, AuthModel, Timer, Step1SetUp, Step2Interview, Step3Report
+│       ├── pages/               # Home (hero, FAQ, CTA), Auth, InterviewPage, InterviewHistory, InterviewReport, Pricing
+│       ├── components/          # Navbar, Footer, AuthModel, Timer, Step1SetUp, Step2Interview, Step3Report, ProgressSummary
 │       └── assets/              # illustrations + AI avatar videos
 │
 └── server/                      # Express backend
@@ -172,7 +173,7 @@ The frontend runs at `http://localhost:5173` and the API at `http://localhost:80
 3. **Start**: the AI generates 5 personalised questions (50 credits).
 4. **Interview**: the AI interviewer greets you and asks each question aloud. You answer before the timer runs out and get instant feedback after each answer.
 5. **Report**: see your overall score, skill breakdown, trend chart and feedback for each question, then download the report as a PDF.
-6. **History and Pricing**: review past interviews at any time, or buy more credits through Razorpay.
+6. **History and Pricing**: review past interviews and track your progress on the score-trend chart, or buy more credits through Razorpay.
 
 ---
 
@@ -190,7 +191,8 @@ The frontend runs at `http://localhost:5173` and the API at `http://localhost:80
 
 - [ ] Follow-up questions based on the candidate's previous answer
 - [ ] Server-side speech-to-text so voice answers work in every browser
-- [ ] Progress analytics across multiple interviews
+- [x] Progress dashboard with a score trend across interviews
+- [ ] Per-skill trends (confidence, communication, correctness) over time
 - [ ] Coding-round mode with an in-browser editor
 - [ ] Automated tests and a CI/CD pipeline
 - [x] Production deployment (Render)
