@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { ServerURL } from '../App'
 import { FaArrowLeft } from 'react-icons/fa'
+import ProgressSummary from '../components/ProgressSummary'
 function InterviewHistory() {
 
   const [interviews, setInterviews] = useState([])
@@ -44,6 +45,8 @@ function InterviewHistory() {
 
           </div>
         </div>
+
+        {interviews.length > 0 && <ProgressSummary interviews={interviews} />}
 
         {interviews.length === 0 ?
           <div className='bg-white p-10 rounded-2xl shadow text-center'>
