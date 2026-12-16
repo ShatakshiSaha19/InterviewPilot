@@ -9,8 +9,14 @@ import userRouter from "./routes/user.route.js";
 import interviewRouter from "./routes/interview.route.js";
 import paymentRouter from "./routes/payment.route.js";
 const app=express()
+// allowed frontends: the current site, plus an optional extra one from CLIENT_URL (e.g. a renamed site)
+const allowedOrigins = [
+  "https://interviewiq-client-49r3.onrender.com",
+  process.env.CLIENT_URL,
+].filter(Boolean)
+
 app.use(cors({
-  origin:"https://interviewiq-client-49r3.onrender.com",
+  origin:allowedOrigins,
   credentials:true
 }))
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import { BsRobot } from "react-icons/bs";
+import { BsSendFill } from "react-icons/bs";
 import { IoSparkles } from "react-icons/io5";
 import { motion } from "motion/react"
 import { FcGoogle } from "react-icons/fc";
@@ -42,9 +42,9 @@ function Auth({ isModel = false }) {
 
         <div className='flex items-center justify-center gap-3 mb-6'>
           <div className='bg-indigo-600 text-white p-2 rounded-lg'>
-            <BsRobot size={18} />
+            <BsSendFill size={18} />
           </div>
-          <h2 className='font-semibold text-lg'>InterviewIQ.AI</h2>
+          <h2 className='font-semibold text-lg'>PrepPilot</h2>
 
         </div>
         <h1 className='text-2xl md:text-3xl font-semibold text-center leading-snug mb-4'>

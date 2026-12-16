@@ -11,7 +11,8 @@ import InterviewHistory from './pages/InterviewHistory.jsx'
 import Pricing from './pages/Pricing.jsx'
 import InterviewReport from './pages/InterviewReport.jsx'
 
-export const ServerURL = "https://interviewiq-7gi3.onrender.com"
+// set VITE_API_URL on the hosting service to point at a different backend
+export const ServerURL = import.meta.env.VITE_API_URL || "https://interviewiq-7gi3.onrender.com"
 function App() {
 
   const disPatch=useDispatch()

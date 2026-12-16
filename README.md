@@ -1,4 +1,4 @@
-# InterviewIQ.AI
+# PrepPilot
 
 **An AI-powered mock interview platform.** Upload your resume, pick a role and interview mode, and practise with an AI interviewer that asks personalised questions by voice, times your answers, scores them and gives you a detailed performance report.
 
@@ -66,7 +66,7 @@ The server uses a layered, MVC-style structure:
 ## Project Structure
 
 ```
-interviewIQ/
+PrepPilot/
 ├── client/                      # React frontend (Vite)
 │   ├── index.html               # loads the Razorpay Checkout script
 │   └── src/
@@ -120,8 +120,8 @@ interviewIQ/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/ShatakshiSaha19/interviewIQ.git
-cd interviewIQ
+git clone https://github.com/ShatakshiSaha19/PrepPilot.git
+cd PrepPilot
 ```
 
 ### 2. Backend setup
@@ -137,6 +137,7 @@ JWT_SECRET=your_jwt_secret
 OPENROUTER_API_KEY=your_openrouter_api_key
 RAZORPAY_KEY_ID=your_razorpay_key_id
 RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+CLIENT_URL=http://localhost:5173   # optional: an extra frontend URL allowed by CORS
 ```
 Start the server:
 ```bash
@@ -152,6 +153,7 @@ Create `client/.env`:
 ```env
 VITE_FIREBASE_APIKEY=your_firebase_api_key
 VITE_RAZORPAY_KEY_ID=your_razorpay_key_id
+VITE_API_URL=http://localhost:8000   # optional: backend URL (defaults to the deployed API)
 ```
 Start the app:
 ```bash
@@ -160,7 +162,7 @@ npm run dev
 
 The frontend runs at `http://localhost:5173` and the API at `http://localhost:8000`.
 
-> **Running locally:** the code currently points to the deployed URLs. For local development, set `ServerURL` in `client/src/App.jsx` to `http://localhost:8000` and the CORS `origin` in `server/index.js` to `http://localhost:5173`.
+> **Running locally:** without the optional variables the app talks to the deployed API. Set `VITE_API_URL` (client) and `CLIENT_URL` (server) as shown above to run everything locally, with no code changes.
 
 > **Note:** voice answers use `webkitSpeechRecognition`, so use **Chrome** or **Edge** for the full voice experience. In other browsers you can type your answers.
 

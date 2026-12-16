@@ -1,7 +1,7 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
 import { motion } from "motion/react"
-import { BsRobot, BsCoin } from "react-icons/bs";
+import { BsSendFill, BsCoin } from "react-icons/bs";
 import { HiOutlineLogout } from "react-icons/hi";
 import { FaUserAstronaut } from "react-icons/fa";
 import { useState } from 'react';
@@ -44,9 +44,9 @@ function Navbar() {
         className='w-full max-w-6xl bg-white dark:bg-slate-900 rounded-[24px] shadow-sm border border-slate-200 dark:border-slate-700 px-8 py-4 flex justify-between items-center relative'>
         <div className='flex items-center gap-3 cursor-pointer'>
           <div className='bg-indigo-600 text-white p-2 rounded-lg'>
-            <BsRobot size={18} />
+            <BsSendFill size={18} />
           </div>
-          <h1 className='font-semibold hidden md:block text-lg'>InterviewIQ.AI</h1>
+          <h1 className='font-semibold hidden md:block text-lg'>PrepPilot</h1>
         </div>
         <div className='flex items-center gap-6 relative'>
           <ThemeToggle />

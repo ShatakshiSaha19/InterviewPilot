@@ -55,7 +55,7 @@ function Home() {
 
   const faqs = [
     {
-      q: "Is InterviewIQ free to use?",
+      q: "Is PrepPilot free to use?",
       a: "Yes, to start. Every new account gets 100 free credits and one interview uses 50, so your first 2 interviews are free. You can buy more credits from the Pricing page anytime."
     },
     {
