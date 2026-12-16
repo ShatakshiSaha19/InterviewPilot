@@ -22,6 +22,7 @@ Built with the **MERN stack** (MongoDB, Express, React, Node.js), **Firebase Goo
 - **PDF report**: download your interview report as a PDF.
 - **Interview history**: see all your past interviews and reopen any report.
 - **My Progress dashboard**: interviews taken, average and best score, and a score-trend chart across your completed interviews.
+- **Dark mode**: a light/dark toggle in the navbar; the choice is remembered across visits.
 - **Credits and payments**: new users get 100 free credits and each interview costs 50. You can buy more credit packs through Razorpay, and every payment is checked on the server before credits are added.
 
 ---
