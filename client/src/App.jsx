@@ -10,6 +10,7 @@ import { setUserData } from './redux/userSlice.js'
 import InterviewHistory from './pages/InterviewHistory.jsx'
 import Pricing from './pages/Pricing.jsx'
 import InterviewReport from './pages/InterviewReport.jsx'
+import StarField from './components/StarField.jsx'
 
 // set VITE_API_URL on the hosting service to point at a different backend
 export const ServerURL = import.meta.env.VITE_API_URL || "https://interviewiq-7gi3.onrender.com"
@@ -29,6 +30,8 @@ function App() {
     getUser()
   }, [disPatch])
   return (
+    <>
+    <StarField />
     <Routes>
       <Route path='/' element={<Home />} />
       <Route path='/auth' element={<Auth />} />
@@ -40,6 +43,7 @@ function App() {
 
 
     </Routes>
+    </>
   )
 }
 

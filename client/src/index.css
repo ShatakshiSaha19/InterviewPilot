@@ -53,6 +53,40 @@
   }
 }
 
+/* dark mode: twinkling star field (StarField.jsx), drawn above the glow and behind the pages */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.starfield-layer {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 200vh; /* two screens tall: the stars repeat in the bottom half */
+  will-change: transform;
+}
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgb(255 255 255 / 0.45);
+  opacity: 0.6;
+  animation: star-twinkle ease-in-out infinite;
+}
+.star-tint {
+  background: var(--color-indigo-200);
+  box-shadow: 0 0 6px 1px rgb(165 180 252 / 0.5);
+}
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50%      { opacity: 0.9;  transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star { animation: none; }
+}
+
 /* progress rings get their colours from inline styles, so override them in dark mode */
 .dark .CircularProgressbar-trail {
   stroke: var(--color-slate-700) !important;
