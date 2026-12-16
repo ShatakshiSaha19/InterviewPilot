@@ -44,7 +44,7 @@ function Auth({ isModel = false }) {
           <div className='bg-indigo-600 text-white p-2 rounded-lg'>
             <BsSendFill size={18} />
           </div>
-          <h2 className='font-semibold text-lg'>PrepPilot</h2>
+          <h2 className='font-semibold text-lg'>InterviewPilot</h2>
 
         </div>
         <h1 className='text-2xl md:text-3xl font-semibold text-center leading-snug mb-4'>

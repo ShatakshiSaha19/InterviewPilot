@@ -1,4 +1,4 @@
-# PrepPilot
+# InterviewPilot
 
 **An AI-powered mock interview platform.** Upload your resume, pick a role and interview mode, and practise with an AI interviewer that asks personalised questions by voice, times your answers, scores them and gives you a detailed performance report.
 
@@ -66,7 +66,7 @@ The server uses a layered, MVC-style structure:
 ## Project Structure
 
 ```
-PrepPilot/
+InterviewPilot/
 ├── client/                      # React frontend (Vite)
 │   ├── index.html               # loads the Razorpay Checkout script
 │   └── src/
@@ -120,8 +120,8 @@ PrepPilot/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/ShatakshiSaha19/PrepPilot.git
-cd PrepPilot
+git clone https://github.com/ShatakshiSaha19/InterviewPilot.git
+cd InterviewPilot
 ```
 
 ### 2. Backend setup

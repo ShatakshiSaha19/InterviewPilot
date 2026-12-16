@@ -18,7 +18,7 @@ function Footer() {
       <div className='w-full max-w-6xl bg-white dark:bg-slate-900 rounded-[24px] shadow-sm border border-slate-200 dark:border-slate-700 py-8 px-6 text-center'>
         <div className='flex justify-center items-center gap-3 mb-3'>
           <div className='bg-indigo-600 text-white p-2 rounded-lg'><BsSendFill size={16} /></div>
-          <h2 className='font-semibold'>PrepPilot</h2>
+          <h2 className='font-semibold'>InterviewPilot</h2>
         </div>
 
         <p className='text-slate-500 dark:text-slate-400 text-sm max-w-xl mx-auto'>
@@ -38,7 +38,7 @@ function Footer() {
         <div className='h-px bg-slate-100 dark:bg-slate-800 my-6'></div>
 
         <p className='text-xs text-slate-400 dark:text-slate-500'>
-          © {new Date().getFullYear()} PrepPilot · Built by Shatakshi Saha
+          © {new Date().getFullYear()} InterviewPilot · Built by Shatakshi Saha
         </p>
       </div>
     </div>

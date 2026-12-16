@@ -46,7 +46,7 @@ function Navbar() {
           <div className='bg-indigo-600 text-white p-2 rounded-lg'>
             <BsSendFill size={18} />
           </div>
-          <h1 className='font-semibold hidden md:block text-lg'>PrepPilot</h1>
+          <h1 className='font-semibold hidden md:block text-lg'>InterviewPilot</h1>
         </div>
         <div className='flex items-center gap-6 relative'>
           <ThemeToggle />
